@@ -116,6 +116,9 @@ const DATA = {
     {fase:"Semifinale", data:"21/11", casa:"SDC Scappati di Casa", ospite:"FC Gial", gc:3, go:2, m:["Marinuzzi 2, Di Giuseppe","Trani 2"]},
     {fase:"Finale 3° posto", data:"28/11", casa:"San Francesco", ospite:"FC Gial", gc:3, go:9, m:["Semeraro E. 3","Scialpi 2, Trani 4, Sforza, Ruggieri, Dilonardo"]},
     {fase:"Finale", data:"28/11", casa:"Over The Top All Star", ospite:"SDC Scappati di Casa", gc:2, go:1, m:["Chieppa, Caramia","Marinuzzi"]}
+  ],
+  giudice: [
+    {fase:"Finale", amm:[["Marinuzzi Stefano","SDC Scappati di Casa"]]}
   ]
 },
 
