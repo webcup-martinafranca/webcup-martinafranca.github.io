@@ -118,7 +118,7 @@ const DATA = {
     {fase:"Finale", data:"28/11", casa:"Over The Top All Star", ospite:"SDC Scappati di Casa", gc:2, go:1, m:["Chieppa, Caramia","Marinuzzi"]}
   ],
   giudice: [
-    {fase:"Finale", amm:[["Marinuzzi Stefano","SDC Scappati di Casa"]]}
+    {fase:"Finale", amm:[["Marinuzzi Stefano","SDC Scappati di Casa"],["Carovigno Graziano","Over The Top All Star"]]}
   ]
 },
 
