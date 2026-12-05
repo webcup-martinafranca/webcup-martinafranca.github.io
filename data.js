@@ -124,9 +124,9 @@ const DATA = {
 
 "under/supercoppa": {
   edizione: "2026", stato: "In programma",
-  squadre: ["Real Madrink","Over The Top All Star"],
+  squadre: ["Over The Top All Star","SDC Scappati di Casa"],
   partite: [
-    {fase:"Finale", data:"Domenica 13/12 · orario da definire", casa:"Real Madrink", ospite:"Over The Top All Star", gc:null, go:null, nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
+    {fase:"Finale", data:"Domenica 13/12 · orario da definire", casa:"Over The Top All Star", ospite:"SDC Scappati di Casa", gc:null, go:null, nota:"SDC Scappati di Casa si contenderà la manifestazione per rinuncia di Real Madrink e Team Gialloblu."}
   ]
 },
 
