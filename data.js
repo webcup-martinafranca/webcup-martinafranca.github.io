@@ -126,7 +126,7 @@ const DATA = {
   edizione: "2026", stato: "In programma",
   squadre: ["Over The Top All Star","SDC Scappati di Casa"],
   partite: [
-    {fase:"Finale", data:"Domenica 13/12 · orario da definire", casa:"Over The Top All Star", ospite:"SDC Scappati di Casa", gc:null, go:null, nota:"SDC Scappati di Casa si contenderà la manifestazione per rinuncia di Real Madrink e Team Gialloblu."}
+    {fase:"Finale", data:"Sabato 12/12 · ore 15:30", casa:"Over The Top All Star", ospite:"SDC Scappati di Casa", gc:null, go:null, nota:"SDC Scappati di Casa si contenderà la manifestazione per rinuncia di Real Madrink e Team Gialloblu."}
   ]
 },
 
