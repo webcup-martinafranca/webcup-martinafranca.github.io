@@ -195,7 +195,7 @@ const REGOLAMENTI = {
   ["Slot di gioco", [
     {sub:"webcup", list:["Giovedì: ore 20:00 e 21:00.","Sabato: ore 16:00 / 17:00.","1-2 match il giovedì, 1-2 match il sabato pomeriggio."]},
     {sub:"mundialito", list:["Sabato pomeriggio: ore 16:00 / 17:00."]},
-    {sub:"supercoppa", list:["Domenica mattina: ore 11:00."]}]],
+    {sub:"supercoppa", list:["Edizione 2026 giocata sabato 12/12 alle ore 15:30.","Risultato omologato: Over The Top All Star – SDC Scappati di Casa 4-3."]}]],
   ["Quote", "QUOTE"],
   ["Iscrizioni", ["Prelazione: le squadre partecipanti all'edizione precedente hanno diritto di prelazione.","Iscrizioni libere: qualsiasi squadra può iscriversi fino al raggiungimento del numero massimo."]],
   ["Info e iscrizioni", ["Vito Basile · tel/WhatsApp +39 389 831 5744","Stefano Marinuzzi · tel/WhatsApp +39 388 307 5509"]]
