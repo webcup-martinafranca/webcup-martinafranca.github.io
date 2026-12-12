@@ -123,10 +123,10 @@ const DATA = {
 },
 
 "under/supercoppa": {
-  edizione: "2026", stato: "In programma",
+  edizione: "2026", stato: "Conclusa",
   squadre: ["Over The Top All Star","SDC Scappati di Casa"],
   partite: [
-    {fase:"Finale", data:"Sabato 12/12 · ore 15:30", casa:"Over The Top All Star", ospite:"SDC Scappati di Casa", gc:null, go:null, postilla:{ast:"ospite", out:["Real Madrink","Team Gialloblu"], txt:"SDC Scappati di Casa si contenderà la manifestazione per rinuncia di Real Madrink e Team Gialloblu."}}
+    {fase:"Finale", data:"Sabato 12/12 · ore 15:30", casa:"Over The Top All Star", ospite:"SDC Scappati di Casa", gc:4, go:3, m:["Chieppa, Serio, Ancona, Autorete","Carucci, Devito, Marinuzzi"], postilla:{ast:"ospite", out:["Real Madrink","Team Gialloblu"], txt:"SDC Scappati di Casa si contenderà la manifestazione per rinuncia di Real Madrink e Team Gialloblu."}}
   ]
 },
 
