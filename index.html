@@ -1556,7 +1556,7 @@ function giocatore(cat,nm){
     const mk=mkSquadra(c,e.team).find(r=>r.full===nm||mkMatch(nm,r.n)&&resolveG(r.n,[e.team],e.cat)===nm);
     const g=mk?mk.g:0; tot+=g;
     // capocannoniere
-    if(c.stato==="Conclusa"&&g>0){ const all=c.marcatoriUfficiali?c.marcatoriUfficiali.map(r=>r[2]):marcatori(c).map(r=>r.g); if(g>=Math.max(...all)) trP.push({img:(typeof TROFEI!=="undefined"&&TROFEI["premio-scarpa"])||"",emo:"👟",t:"Capocannoniere",s:`${X.nome} ${y} · ${C.nome} · ${g} goal`}); }
+    if(c.stato==="Conclusa"&&g>0&&e.comp!=="supercoppa"){ const all=c.marcatoriUfficiali?c.marcatoriUfficiali.map(r=>r[2]):marcatori(c).map(r=>r.g); if(g>=Math.max(...all)) trP.push({img:(typeof TROFEI!=="undefined"&&TROFEI["premio-scarpa"])||"",emo:"👟",t:"Capocannoniere",s:`${X.nome} ${y} · ${C.nome} · ${g} goal`}); }
     // partite con gol
     const short=mk?mk.n:null; const ps=[];
     if(short) c.partite.filter(p=>p.gc!=null&&(p.casa===e.team||p.ospite===e.team)).forEach(p=>{ const side=p.casa===e.team?0:1; const q=parseM(p.m&&p.m[side]).find(([n])=>n===short); if(q) ps.push({p,q:q[1],vs:side?p.casa:p.ospite,res:side?`${p.go}-${p.gc}`:`${p.gc}-${p.go}`}); });

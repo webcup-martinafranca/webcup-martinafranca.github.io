@@ -123,7 +123,8 @@ const DATA = {
 },
 
 "under/supercoppa": {
-  edizione: "2026", stato: "Conclusa",
+  edizione: "2026", stato: "Conclusa", rose: "ROSE_SUPERCOPPA_U", fotoPre: "MU:", noFotoFallback: true,
+  podio: ["Over The Top All Star","SDC Scappati di Casa"],
   squadre: ["Over The Top All Star","SDC Scappati di Casa"],
   partite: [
     {fase:"Finale", data:"Sabato 12/12 · ore 15:30", casa:"Over The Top All Star", ospite:"SDC Scappati di Casa", gc:4, go:3, m:["Chieppa, Serio, Ancona, Autorete","Carucci, Devito, Marinuzzi"], postilla:{ast:"ospite", out:["Real Madrink","Team Gialloblu"], txt:"SDC Scappati di Casa si contenderà la manifestazione per rinuncia di Real Madrink e Team Gialloblu."}}
@@ -265,6 +266,10 @@ const ROSE_MUNDIALITO_U = {
  "Over The Top All Star": ["Scialpi Giuseppe","Caramia Pino","Colucci Maurizio","Ancona Francesco","Santoro Vanni","Serio Andrea","Carbotti Giuseppe","Zaurino Nicola","Chieppa Stefano","Carovigno Graziano","Carrieri Francesco|n:Portiere"],
  "FC Gial": ["Trani Ciro","Sforza Antonio","Gravina Gianluca","Scialpi Carlo","Granaldi Andrea","Devito Walter","Cristofaro Giuseppe","Luprano Nicola|n:Portiere","Ruggieri Giovanni"],
  "San Francesco": ["Manisi Pietro","Carrieri Nicolò","Carbotti Raffaele","Amati Andrea","Semeraro Emmanuele","Schiavone Paolo","Semeraro Fabrizio","Indelicato Francesco","Copertino Emanuele","Basile Vito","Colucci Cosimo Fortunato|n:Portiere","Calabretti Francesco"]
+};
+const ROSE_SUPERCOPPA_U = {
+  "Over The Top All Star": ROSE_MUNDIALITO_U["Over The Top All Star"],
+  "SDC Scappati di Casa": ROSE_MUNDIALITO_U["SDC Scappati di Casa"]
 };
 
 /* ARCHIVIO STORICO – rose vincitrici e premi delle edizioni passate (per i trofei personali dei giocatori)
