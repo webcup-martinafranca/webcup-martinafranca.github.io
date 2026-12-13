@@ -135,7 +135,7 @@ const DATA = {
   edizione: "2026", stato: "In corso", rose: "ROSE_SUPERCOPPA_O50",
   squadre: ["Red Devils","Net Ambiente"],
   partite: [
-    {fase:"Finale", data:"Domenica 13/12 · ore 15:00", casa:"Red Devils", ospite:"Net Ambiente", gc:1, go:1, live:true, m:["Carbotti","Bello"], nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
+    {fase:"Finale", data:"Domenica 13/12 · ore 15:00", casa:"Red Devils", ospite:"Net Ambiente", gc:1, go:1, live:"2° TEMPO", m:["Carbotti","Bello"], nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
   ]
 }
 };
