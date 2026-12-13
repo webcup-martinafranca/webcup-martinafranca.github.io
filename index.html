@@ -733,7 +733,7 @@ const DATA = {
   edizione: "2026", stato: "In corso", rose: "ROSE_SUPERCOPPA_O50",
   squadre: ["Red Devils","Net Ambiente"],
   partite: [
-    {fase:"Finale", data:"Domenica 13/12 · ore 15:00", casa:"Red Devils", ospite:"Net Ambiente", gc:1, go:1, live:true, m:["Carbotti","Bello"], nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
+    {fase:"Finale", data:"Domenica 13/12 · ore 15:00", casa:"Red Devils", ospite:"Net Ambiente", gc:1, go:1, live:"2° TEMPO", m:["Carbotti","Bello"], nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
   ]
 }
 };
@@ -2149,7 +2149,7 @@ function matchCard(p){
   return `<div class="match${fcls}">
     ${p.data?`<div class="meta">${dt(p.data)}${p.girone?` · Girone ${p.girone}`:""}</div><div class="mt-loc"><img src="${SPONSOR.sporting}" alt="Sporting Club Martina Franca"></div>`:""}
     <div class="teams"><div class="t ${w===1?"lost":""}"${TL(p.casa)}>${p.fase==="Finale"&&w===0?`<div class="lg-row">${logo(p.casa)}${WIN}</div>`:logo(p.casa)}${p.casa}</div>
-      <div class="score">${p.live?`<div class="lv"><i></i>LIVE</div>`:""}${played?`${p.gc}<span>-</span>${p.go}`:`<small>VS</small>${p.vince?`<div class="rig">risultato n.d.</div>`:""}`}${p.rig?`<div class="rig">d.c.r. ${p.rig}</div>`:""}</div>
+      <div class="score">${p.live?`<div class="lv"><i></i>LIVE${typeof p.live==="string"?` · ${p.live}`:""}</div>`:""}${played?`${p.gc}<span>-</span>${p.go}`:`<small>VS</small>${p.vince?`<div class="rig">risultato n.d.</div>`:""}`}${p.rig?`<div class="rig">d.c.r. ${p.rig}</div>`:""}</div>
       <div class="t r ${w===0?"lost":""}"${TL(p.ospite)}>${p.fase==="Finale"&&w===1?`<div class="lg-row r">${WIN}${logo(p.ospite)}</div>`:logo(p.ospite)}${p.ospite}${p.postilla&&p.postilla.ast==="ospite"?"<sup>*</sup>":""}</div></div>
     ${(mc.length||mo.length)?`<div class="sc"><div>${lst(mc,0,p.casa)}</div><div>${lst(mo,1,p.ospite)}</div></div>`:""}
     ${p.nota?`<div class="meta" style="margin-top:8px">${p.nota}</div>`:""}
@@ -2619,7 +2619,7 @@ function navTo(path,y,push){ CURP=path; go(path);
 window.addEventListener("popstate",e=>{ const s=e.state||{}; DEPTH=s.d||0; const y=s.y||0;
   CURP=(location.hash||"").replace(/^#\/?/,""); go(CURP); window.scrollTo(0,y); requestAnimationFrame(()=>window.scrollTo(0,y)); });
 /* ---- aggiornamento automatico: a ogni click controlla se è uscita una versione nuova ---- */
-const BUILD="20261213153516";
+const BUILD="20261213154201";
 function checkUpd(){
   if(location.protocol.indexOf("http")!==0) return Promise.resolve(null);
   const ctl=window.AbortController?new AbortController():null; const tm=setTimeout(()=>ctl&&ctl.abort(),900);
