@@ -733,7 +733,7 @@ const DATA = {
   edizione: "2026", stato: "In corso", rose: "ROSE_SUPERCOPPA_O50",
   squadre: ["Red Devils","Net Ambiente"],
   partite: [
-    {fase:"Finale", data:"Domenica 13/12 · ore 15:00", casa:"Red Devils", ospite:"Net Ambiente", gc:1, go:1, live:"2° TEMPO", m:["Carbotti","Bello"], nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
+    {fase:"Finale", data:"Domenica 13/12 · ore 15:00", casa:"Red Devils", ospite:"Net Ambiente", gc:1, go:2, live:"2° TEMPO", m:["Carbotti","Bello, Semeraro F."], nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
   ]
 }
 };
@@ -2619,7 +2619,7 @@ function navTo(path,y,push){ CURP=path; go(path);
 window.addEventListener("popstate",e=>{ const s=e.state||{}; DEPTH=s.d||0; const y=s.y||0;
   CURP=(location.hash||"").replace(/^#\/?/,""); go(CURP); window.scrollTo(0,y); requestAnimationFrame(()=>window.scrollTo(0,y)); });
 /* ---- aggiornamento automatico: a ogni click controlla se è uscita una versione nuova ---- */
-const BUILD="20261213154742";
+const BUILD="20261213154907";
 function checkUpd(){
   if(location.protocol.indexOf("http")!==0) return Promise.resolve(null);
   const ctl=window.AbortController?new AbortController():null; const tm=setTimeout(()=>ctl&&ctl.abort(),900);
