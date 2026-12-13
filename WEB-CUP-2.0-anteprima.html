@@ -2619,7 +2619,7 @@ function navTo(path,y,push){ CURP=path; go(path);
 window.addEventListener("popstate",e=>{ const s=e.state||{}; DEPTH=s.d||0; const y=s.y||0;
   CURP=(location.hash||"").replace(/^#\/?/,""); go(CURP); window.scrollTo(0,y); requestAnimationFrame(()=>window.scrollTo(0,y)); });
 /* ---- aggiornamento automatico: a ogni click controlla se è uscita una versione nuova ---- */
-const BUILD="20261213154201";
+const BUILD="20261213154742";
 function checkUpd(){
   if(location.protocol.indexOf("http")!==0) return Promise.resolve(null);
   const ctl=window.AbortController?new AbortController():null; const tm=setTimeout(()=>ctl&&ctl.abort(),900);
@@ -2627,7 +2627,10 @@ function checkUpd(){
     if(!v||v===BUILD) return null; let tried=null; try{tried=sessionStorage.getItem("wcv");}catch(_){}
     return tried===v?null:v;}).catch(()=>{clearTimeout(tm);return null;});
 }
-function reloadTo(v,path){ try{sessionStorage.setItem("wcv",v);}catch(_){} location.replace(location.pathname+"?v="+v+"#/"+path); }
+function reloadTo(v,path,keepY){ try{sessionStorage.setItem("wcv",v); if(keepY) sessionStorage.setItem("wcy",String(window.scrollY||0));}catch(_){} location.replace(location.pathname+"?v="+v+"#/"+path); }
+/* refresh automatico: ogni minuto, se l'app è aperta e c'è una versione nuova (es. risultato live), ricarica restando sulla stessa pagina e posizione */
+setInterval(()=>{ if(document.visibilityState==="visible") checkUpd().then(v=>{ if(v) reloadTo(v,CURP,true); }); },60000);
+window.addEventListener("load",()=>{ let y=null; try{y=sessionStorage.getItem("wcy"); sessionStorage.removeItem("wcy");}catch(_){} if(y!=null){ const Y=+y; setTimeout(()=>window.scrollTo(0,Y),150); setTimeout(()=>window.scrollTo(0,Y),600); } });
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") checkUpd().then(v=>{ if(v) reloadTo(v,CURP); }); });
 document.addEventListener("click",e=>{
   const a=e.target.closest("[data-go]"); if(!a) return;
