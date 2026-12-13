@@ -132,10 +132,11 @@ const DATA = {
 },
 
 "over50/supercoppa": {
-  edizione: "2026", stato: "In corso", rose: "ROSE_SUPERCOPPA_O50",
+  edizione: "2026", stato: "Conclusa", rose: "ROSE_SUPERCOPPA_O50",
+  podio: ["Net Ambiente","Red Devils"],
   squadre: ["Red Devils","Net Ambiente"],
   partite: [
-    {fase:"Finale", data:"Domenica 13/12 · ore 15:00", casa:"Red Devils", ospite:"Net Ambiente", gc:1, go:6, live:"2° TEMPO", m:["Carbotti","Bello 2, Semeraro F. 2, Serio 2"], nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
+    {fase:"Finale", data:"Domenica 13/12 · ore 15:00", casa:"Red Devils", ospite:"Net Ambiente", gc:1, go:6, m:["Carbotti","Bello 2, Semeraro F. 2, Serio 2"], nota:"Vincitrice WEB CUP vs vincitrice Mundialito"}
   ]
 }
 };
