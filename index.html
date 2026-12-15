@@ -872,7 +872,7 @@ const ROSE_SUPERCOPPA_U = {
 };
 
 /* ARCHIVIO STORICO – rose vincitrici e premi delle edizioni passate (per i trofei personali dei giocatori)
-   Nota: Pallone d'Oro e Guanto d'Oro esistono dal 2025 (nel 2024 non erano previsti). */
+   Nota: Pallone d'Oro e Guanto d'Oro esistono dal 2025; nel 2024 è riportato solo il miglior portiere (Carrieri). */
 const STORICO = [
  {anno:"2024", cat:"over50", comp:"webcup", team:"Pizze e Delizie", pos:1,
   rosa:["Minardi Michele","Colucci Domenico","Colucci Stefano","Capitaneo Antonio","Zaurino Nicola","Cassano Antonio","Serio Andrea","Carrieri Francesco","Braccioforte Piero"]},
@@ -881,7 +881,8 @@ const STORICO = [
 ];
 const PREMI_STORICI = [
  {anno:"2025", cat:"over50", comp:"webcup", premio:"capocannoniere", nome:"Chieppa Stefano", team:"Red Devils"},
- {anno:"2025", cat:"over50", comp:"webcup", premio:"ballon", nome:"Vinci Leo", team:"Caroli Elettronica"}
+ {anno:"2025", cat:"over50", comp:"webcup", premio:"ballon", nome:"Vinci Leo", team:"Caroli Elettronica"},
+ {anno:"2024", cat:"over50", comp:"webcup", premio:"portiere", nome:"Carrieri Francesco", team:"Pizze e Delizie"}
 ];
 
 /* ============ ARCHIVIO EDIZIONI PASSATE ============
@@ -967,7 +968,7 @@ DATA["over50/webcup@2024"] = {
   edizione: "2024 · II edizione", stato: "Conclusa", rose:"ROSE_VUOTE", archivio:true, marcatoriRicostruiti:true, marcatoriUfficiali:[["Lacatena Ottaviano", "Caroli Elettronica", 18], ["Conte Ezio", "Tecsam", 5], ["Indelicato Martino", "Red Devils", 4], ["Palazzo Pino", "Tecsam", 4], ["Ferri Gianni", "Tecsam", 3], ["Minardi Michele", "Pizze e Delizie", 3], ["Cassano Antonio", "Pizze e Delizie", 3], ["Venere Michele", "Red Devils", 3], ["Albanese Angelo", "Caroli Elettronica", 2], ["Marinuzzi Gianni", "Red Devils", 1], ["Zaurino Nicola", "Pizze e Delizie", 1], ["Tagliente Graziano", "La Fontanina", 1]], qualificate:4,
   squadre: ["Caroli Elettronica","Tecsam","Pizze e Delizie","Red Devils","La Fontanina"],
   podio: ["Pizze e Delizie","Caroli Elettronica","Tecsam"],
-  premiArchivio: [{premio:"capocannoniere", nome:"Lacatena Ottaviano", team:"Caroli Elettronica"}],
+  premiArchivio: [{premio:"capocannoniere", nome:"Lacatena Ottaviano", team:"Caroli Elettronica"},{premio:"portiere", nome:"Carrieri Francesco", team:"Pizze e Delizie"}],
   partite: [
     {fase:"Girone", g:1, data:"25/03", casa:"Tecsam", ospite:"Pizze e Delizie", gc:4, go:2},
     {fase:"Girone", g:1, data:"25/03", casa:"Red Devils", ospite:"Caroli Elettronica", gc:2, go:7},
@@ -2396,7 +2397,7 @@ function giocatore(cat,nm){
     gol.push({e,X,C,y,g,ps}); });
   HIST.forEach(e=>{ const c=DATA[e.key||(e.cat+"/"+e.comp+"@"+e.anno)]; const r=c&&c.marcatoriUfficiali&&c.marcatoriUfficiali.find(x=>x[0]===nm&&x[1].split(" / ").includes(e.team)); if(r){ tot+=r[2]; gol.push({e,X:{...COMP[e.comp],nome:COMP[e.comp].nome+" "+e.anno},C:CAT[e.cat],y:e.anno,g:r[2],ps:[]}); } });
   HIST.forEach(e=>{ const X=COMP[e.comp], C=CAT[e.cat]; if(e.pos>=1&&e.pos<=3) trS.push({ico:trIco(e.cat,e.comp,e.pos-1,e.team,false), t:["🏆 Campione","🥈 Finalista","🥉 3° posto"][e.pos-1]+(e.f.includes("C")?" · Capitano":""), s:`${X.nome} ${e.anno} · ${C.nome} · ${e.team}`, o:e.pos-1, y:e.anno}); });
-  if(typeof PREMI_STORICI!=="undefined") PREMI_STORICI.filter(p=>p.nome===nm).forEach(p=>{ const X=COMP[p.comp], C=CAT[p.cat]; const L={capocannoniere:["👟","Capocannoniere","premio-scarpa"],ballon:["","Pallone d'Oro","premio-ballon"],guanto:["","Guanto d'Oro","premio-guanto"]}[p.premio]; trP.push({emo:L[0],img:L[2]?((typeof TROFEI!=="undefined"&&TROFEI[L[2]])||""):"",t:L[1],s:`${X.nome} ${p.anno} · ${C.nome}${p.team?" · "+p.team:""}`}); });
+  if(typeof PREMI_STORICI!=="undefined") PREMI_STORICI.filter(p=>p.nome===nm).forEach(p=>{ const X=COMP[p.comp], C=CAT[p.cat]; const L={capocannoniere:["👟","Capocannoniere","premio-scarpa"],ballon:["","Pallone d'Oro","premio-ballon"],guanto:["","Guanto d'Oro","premio-guanto"],portiere:["🧤","Miglior portiere",""]}[p.premio]; trP.push({emo:L[0],img:L[2]?((typeof TROFEI!=="undefined"&&TROFEI[L[2]])||""):"",t:L[1],s:`${X.nome} ${p.anno} · ${C.nome}${p.team?" · "+p.team:""}`}); });
   const anyB=ent.some(e=>{const c=DATA[e.cat+"/"+e.comp]; return (c.ballon||[]).some(r=>resolveG(r[0],[e.team],e.cat)===nm);});
   const punti=[]; ent.forEach(e=>{const c=DATA[e.cat+"/"+e.comp]; [["ballon","Pallone d'Oro"],["guanto","Guanto d'Oro"]].forEach(([k,l])=>{ (c[k]||[]).forEach((r,i)=>{ if(resolveG(r[0],[e.team],e.cat)===nm) punti.push(`${l} ${COMP[e.comp].nome} ${CAT[e.cat].nome}: ${i+1}° posto · ${r[1]} pt`); }); }); });
   $(`${topbar(nm,"go:calcio/"+cat)}
@@ -2531,7 +2532,7 @@ function competizione(cat,comp,tab){
   }
   if(tab==="premi" && c.premiArchivio){
     const tr=k=>(typeof TROFEI!=="undefined"&&TROFEI[k])||"";
-    const L={ballon:["Pallone d'Oro","premio-ballon",""],guanto:["Guanto d'Oro","premio-guanto",""],capocannoniere:["Capocannoniere","premio-scarpa","👟"]};
+    const L={ballon:["Pallone d'Oro","premio-ballon",""],guanto:["Guanto d'Oro","premio-guanto",""],capocannoniere:["Capocannoniere","premio-scarpa","👟"],portiere:["Miglior portiere","","🧤"]};
     body=`<div class="h1">Premi ${annoDi(cat,comp)}</div>${pill}<div class="pa-list">${c.premiArchivio.map(p=>{const [t,img,emo]=L[p.premio]; const r=resolveG(p.nome,[p.team],cat)||p.nome; const ph=(typeof FOTO!=="undefined"&&fotoG(r))||"";
       return `<div class="pa"${GL(r,[p.team],cat)}><div class="pa-ic">${img&&tr(img)?`<img src="${tr(img)}" alt="">`:`<span>${emo}</span>`}</div><div class="pa-t"><small>${t}</small><b>${p.nome}</b><span>${logo(p.team,"mini")}${p.team}</span></div>${ph?`<img class="pa-ph" src="${ph}" alt="">`:`<span class="pa-ph sil"></span>`}</div>`;}).join("")}</div>
       <div class="note" style="text-align:center">Edizione d'archivio: sono riportati solo i vincitori dei premi.</div>`;
@@ -2620,7 +2621,7 @@ function navTo(path,y,push){ CURP=path; go(path);
 window.addEventListener("popstate",e=>{ const s=e.state||{}; DEPTH=s.d||0; const y=s.y||0;
   CURP=(location.hash||"").replace(/^#\/?/,""); go(CURP); window.scrollTo(0,y); requestAnimationFrame(()=>window.scrollTo(0,y)); });
 /* ---- aggiornamento automatico: a ogni click controlla se è uscita una versione nuova ---- */
-const BUILD="20261213190717";
+const BUILD="20261216003130";
 function checkUpd(){
   if(location.protocol.indexOf("http")!==0) return Promise.resolve(null);
   const ctl=window.AbortController?new AbortController():null; const tm=setTimeout(()=>ctl&&ctl.abort(),900);
