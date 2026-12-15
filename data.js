@@ -274,7 +274,7 @@ const ROSE_SUPERCOPPA_U = {
 };
 
 /* ARCHIVIO STORICO – rose vincitrici e premi delle edizioni passate (per i trofei personali dei giocatori)
-   Nota: Pallone d'Oro e Guanto d'Oro esistono dal 2025 (nel 2024 non erano previsti). */
+   Nota: Pallone d'Oro e Guanto d'Oro esistono dal 2025; nel 2024 è riportato solo il miglior portiere (Carrieri). */
 const STORICO = [
  {anno:"2024", cat:"over50", comp:"webcup", team:"Pizze e Delizie", pos:1,
   rosa:["Minardi Michele","Colucci Domenico","Colucci Stefano","Capitaneo Antonio","Zaurino Nicola","Cassano Antonio","Serio Andrea","Carrieri Francesco","Braccioforte Piero"]},
@@ -283,7 +283,8 @@ const STORICO = [
 ];
 const PREMI_STORICI = [
  {anno:"2025", cat:"over50", comp:"webcup", premio:"capocannoniere", nome:"Chieppa Stefano", team:"Red Devils"},
- {anno:"2025", cat:"over50", comp:"webcup", premio:"ballon", nome:"Vinci Leo", team:"Caroli Elettronica"}
+ {anno:"2025", cat:"over50", comp:"webcup", premio:"ballon", nome:"Vinci Leo", team:"Caroli Elettronica"},
+ {anno:"2024", cat:"over50", comp:"webcup", premio:"portiere", nome:"Carrieri Francesco", team:"Pizze e Delizie"}
 ];
 
 /* ============ ARCHIVIO EDIZIONI PASSATE ============
@@ -369,7 +370,7 @@ DATA["over50/webcup@2024"] = {
   edizione: "2024 · II edizione", stato: "Conclusa", rose:"ROSE_VUOTE", archivio:true, marcatoriRicostruiti:true, marcatoriUfficiali:[["Lacatena Ottaviano", "Caroli Elettronica", 18], ["Conte Ezio", "Tecsam", 5], ["Indelicato Martino", "Red Devils", 4], ["Palazzo Pino", "Tecsam", 4], ["Ferri Gianni", "Tecsam", 3], ["Minardi Michele", "Pizze e Delizie", 3], ["Cassano Antonio", "Pizze e Delizie", 3], ["Venere Michele", "Red Devils", 3], ["Albanese Angelo", "Caroli Elettronica", 2], ["Marinuzzi Gianni", "Red Devils", 1], ["Zaurino Nicola", "Pizze e Delizie", 1], ["Tagliente Graziano", "La Fontanina", 1]], qualificate:4,
   squadre: ["Caroli Elettronica","Tecsam","Pizze e Delizie","Red Devils","La Fontanina"],
   podio: ["Pizze e Delizie","Caroli Elettronica","Tecsam"],
-  premiArchivio: [{premio:"capocannoniere", nome:"Lacatena Ottaviano", team:"Caroli Elettronica"}],
+  premiArchivio: [{premio:"capocannoniere", nome:"Lacatena Ottaviano", team:"Caroli Elettronica"},{premio:"portiere", nome:"Carrieri Francesco", team:"Pizze e Delizie"}],
   partite: [
     {fase:"Girone", g:1, data:"25/03", casa:"Tecsam", ospite:"Pizze e Delizie", gc:4, go:2},
     {fase:"Girone", g:1, data:"25/03", casa:"Red Devils", ospite:"Caroli Elettronica", gc:2, go:7},

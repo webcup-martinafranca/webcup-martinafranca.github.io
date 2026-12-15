@@ -1563,7 +1563,7 @@ function giocatore(cat,nm){
     gol.push({e,X,C,y,g,ps}); });
   HIST.forEach(e=>{ const c=DATA[e.key||(e.cat+"/"+e.comp+"@"+e.anno)]; const r=c&&c.marcatoriUfficiali&&c.marcatoriUfficiali.find(x=>x[0]===nm&&x[1].split(" / ").includes(e.team)); if(r){ tot+=r[2]; gol.push({e,X:{...COMP[e.comp],nome:COMP[e.comp].nome+" "+e.anno},C:CAT[e.cat],y:e.anno,g:r[2],ps:[]}); } });
   HIST.forEach(e=>{ const X=COMP[e.comp], C=CAT[e.cat]; if(e.pos>=1&&e.pos<=3) trS.push({ico:trIco(e.cat,e.comp,e.pos-1,e.team,false), t:["🏆 Campione","🥈 Finalista","🥉 3° posto"][e.pos-1]+(e.f.includes("C")?" · Capitano":""), s:`${X.nome} ${e.anno} · ${C.nome} · ${e.team}`, o:e.pos-1, y:e.anno}); });
-  if(typeof PREMI_STORICI!=="undefined") PREMI_STORICI.filter(p=>p.nome===nm).forEach(p=>{ const X=COMP[p.comp], C=CAT[p.cat]; const L={capocannoniere:["👟","Capocannoniere","premio-scarpa"],ballon:["","Pallone d'Oro","premio-ballon"],guanto:["","Guanto d'Oro","premio-guanto"]}[p.premio]; trP.push({emo:L[0],img:L[2]?((typeof TROFEI!=="undefined"&&TROFEI[L[2]])||""):"",t:L[1],s:`${X.nome} ${p.anno} · ${C.nome}${p.team?" · "+p.team:""}`}); });
+  if(typeof PREMI_STORICI!=="undefined") PREMI_STORICI.filter(p=>p.nome===nm).forEach(p=>{ const X=COMP[p.comp], C=CAT[p.cat]; const L={capocannoniere:["👟","Capocannoniere","premio-scarpa"],ballon:["","Pallone d'Oro","premio-ballon"],guanto:["","Guanto d'Oro","premio-guanto"],portiere:["🧤","Miglior portiere",""]}[p.premio]; trP.push({emo:L[0],img:L[2]?((typeof TROFEI!=="undefined"&&TROFEI[L[2]])||""):"",t:L[1],s:`${X.nome} ${p.anno} · ${C.nome}${p.team?" · "+p.team:""}`}); });
   const anyB=ent.some(e=>{const c=DATA[e.cat+"/"+e.comp]; return (c.ballon||[]).some(r=>resolveG(r[0],[e.team],e.cat)===nm);});
   const punti=[]; ent.forEach(e=>{const c=DATA[e.cat+"/"+e.comp]; [["ballon","Pallone d'Oro"],["guanto","Guanto d'Oro"]].forEach(([k,l])=>{ (c[k]||[]).forEach((r,i)=>{ if(resolveG(r[0],[e.team],e.cat)===nm) punti.push(`${l} ${COMP[e.comp].nome} ${CAT[e.cat].nome}: ${i+1}° posto · ${r[1]} pt`); }); }); });
   $(`${topbar(nm,"go:calcio/"+cat)}
@@ -1698,7 +1698,7 @@ function competizione(cat,comp,tab){
   }
   if(tab==="premi" && c.premiArchivio){
     const tr=k=>(typeof TROFEI!=="undefined"&&TROFEI[k])||"";
-    const L={ballon:["Pallone d'Oro","premio-ballon",""],guanto:["Guanto d'Oro","premio-guanto",""],capocannoniere:["Capocannoniere","premio-scarpa","👟"]};
+    const L={ballon:["Pallone d'Oro","premio-ballon",""],guanto:["Guanto d'Oro","premio-guanto",""],capocannoniere:["Capocannoniere","premio-scarpa","👟"],portiere:["Miglior portiere","","🧤"]};
     body=`<div class="h1">Premi ${annoDi(cat,comp)}</div>${pill}<div class="pa-list">${c.premiArchivio.map(p=>{const [t,img,emo]=L[p.premio]; const r=resolveG(p.nome,[p.team],cat)||p.nome; const ph=(typeof FOTO!=="undefined"&&fotoG(r))||"";
       return `<div class="pa"${GL(r,[p.team],cat)}><div class="pa-ic">${img&&tr(img)?`<img src="${tr(img)}" alt="">`:`<span>${emo}</span>`}</div><div class="pa-t"><small>${t}</small><b>${p.nome}</b><span>${logo(p.team,"mini")}${p.team}</span></div>${ph?`<img class="pa-ph" src="${ph}" alt="">`:`<span class="pa-ph sil"></span>`}</div>`;}).join("")}</div>
       <div class="note" style="text-align:center">Edizione d'archivio: sono riportati solo i vincitori dei premi.</div>`;
